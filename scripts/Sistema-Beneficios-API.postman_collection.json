@@ -1,0 +1,620 @@
+{
+  "info": {
+    "name": "Sistema de Benefícios API",
+    "description": "Collection para testar a API do Sistema de Gerenciamento de Benefícios",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080/api/v1/beneficios",
+      "type": "string"
+    },
+    {
+      "key": "contentType",
+      "value": "application/json",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Health Check",
+      "item": [
+        {
+          "name": "Swagger UI",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/swagger-ui.html",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["swagger-ui.html"]
+            },
+            "description": "Acessar interface Swagger UI para documentação da API"
+          }
+        },
+        {
+          "name": "API Docs",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api-docs",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api-docs"]
+            },
+            "description": "Obter documentação OpenAPI em formato JSON"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Benefícios - CRUD",
+      "item": [
+        {
+          "name": "Listar Benefícios Ativos",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "{{contentType}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}",
+              "host": ["{{baseUrl}}"]
+            },
+            "description": "Retorna todos os benefícios ativos ordenados por ID"
+          },
+          "response": []
+        },
+        {
+          "name": "Buscar Benefício por ID",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "{{contentType}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["1"]
+            },
+            "description": "Busca um benefício específico pelo ID"
+          },
+          "response": []
+        },
+        {
+          "name": "Criar Novo Benefício",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "{{contentType}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"Benefício Teste Postman\",\n  \"descricao\": \"Benefício criado via Postman Collection\",\n  \"valor\": 1500.00,\n  \"ativo\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}",
+              "host": ["{{baseUrl}}"]
+            },
+            "description": "Cria um novo benefício com os dados fornecidos"
+          },
+          "response": []
+        },
+        {
+          "name": "Atualizar Benefício",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "{{contentType}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"Benefício Atualizado\",\n  \"descricao\": \"Descrição atualizada via Postman\",\n  \"valor\": 2000.00,\n  \"ativo\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["1"]
+            },
+            "description": "Atualiza um benefício existente"
+          },
+          "response": []
+        },
+        {
+          "name": "Desativar Benefício (Soft Delete)",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "{{contentType}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/3",
+              "host": ["{{baseUrl}}"],
+              "path": ["3"]
+            },
+            "description": "Desativa um benefício (soft delete)"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Transferências",
+      "item": [
+        {
+          "name": "Transferência com Sucesso",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "{{contentType}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": ""
+            },
+            "url": {
+              "raw": "{{baseUrl}}/transferir?deId=1&paraId=2&valor=100.00",
+              "host": ["{{baseUrl}}"],
+              "path": ["transferir"],
+              "query": [
+                {
+                  "key": "deId",
+                  "value": "1"
+                },
+                {
+                  "key": "paraId",
+                  "value": "2"
+                },
+                {
+                  "key": "valor",
+                  "value": "100.00"
+                }
+              ]
+            },
+            "description": "Realiza transferência bem-sucedida entre dois benefícios"
+          },
+          "response": []
+        },
+        {
+          "name": "Transferência - Saldo Insuficiente",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "{{contentType}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": ""
+            },
+            "url": {
+              "raw": "{{baseUrl}}/transferir?deId=1&paraId=2&valor=50000.00",
+              "host": ["{{baseUrl}}"],
+              "path": ["transferir"],
+              "query": [
+                {
+                  "key": "deId",
+                  "value": "1"
+                },
+                {
+                  "key": "paraId",
+                  "value": "2"
+                },
+                {
+                  "key": "valor",
+                  "value": "50000.00"
+                }
+              ]
+            },
+            "description": "Tenta transferência com saldo insuficiente (deve falhar)"
+          },
+          "response": []
+        },
+        {
+          "name": "Transferência - Mesmo Benefício",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "{{contentType}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": ""
+            },
+            "url": {
+              "raw": "{{baseUrl}}/transferir?deId=1&paraId=1&valor=100.00",
+              "host": ["{{baseUrl}}"],
+              "path": ["transferir"],
+              "query": [
+                {
+                  "key": "deId",
+                  "value": "1"
+                },
+                {
+                  "key": "paraId",
+                  "value": "1"
+                },
+                {
+                  "key": "valor",
+                  "value": "100.00"
+                }
+              ]
+            },
+            "description": "Tenta transferência para o mesmo benefício (deve falhar)"
+          },
+          "response": []
+        },
+        {
+          "name": "Transferência - Benefício Inativo",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "{{contentType}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": ""
+            },
+            "url": {
+              "raw": "{{baseUrl}}/transferir?deId=3&paraId=2&valor=100.00",
+              "host": ["{{baseUrl}}"],
+              "path": ["transferir"],
+              "query": [
+                {
+                  "key": "deId",
+                  "value": "3"
+                },
+                {
+                  "key": "paraId",
+                  "value": "2"
+                },
+                {
+                  "key": "valor",
+                  "value": "100.00"
+                }
+              ]
+            },
+            "description": "Tenta transferência com benefício inativo (deve falhar)"
+          },
+          "response": []
+        },
+        {
+          "name": "Transferência - Valor Zero",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "{{contentType}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": ""
+            },
+            "url": {
+              "raw": "{{baseUrl}}/transferir?deId=1&paraId=2&valor=0.00",
+              "host": ["{{baseUrl}}"],
+              "path": ["transferir"],
+              "query": [
+                {
+                  "key": "deId",
+                  "value": "1"
+                },
+                {
+                  "key": "paraId",
+                  "value": "2"
+                },
+                {
+                  "key": "valor",
+                  "value": "0.00"
+                }
+              ]
+            },
+            "description": "Tenta transferência com valor zero (deve falhar)"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Cenários de Teste",
+      "item": [
+        {
+          "name": "Fluxo Completo - CRUD + Transferência",
+          "item": [
+            {
+              "name": "1. Listar Benefícios Iniciais",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "{{contentType}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}",
+                  "host": ["{{baseUrl}}"]
+                },
+                "description": "Lista benefícios iniciais para verificar estado"
+              }
+            },
+            {
+              "name": "2. Criar Benefício A",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "{{contentType}}"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"nome\": \"Benefício A - Teste\",\n  \"descricao\": \"Benefício para teste de transferência\",\n  \"valor\": 3000.00,\n  \"ativo\": true\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}",
+                  "host": ["{{baseUrl}}"]
+                }
+              }
+            },
+            {
+              "name": "3. Criar Benefício B",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "{{contentType}}"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"nome\": \"Benefício B - Teste\",\n  \"descricao\": \"Outro benefício para teste\",\n  \"valor\": 1000.00,\n  \"ativo\": true\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}",
+                  "host": ["{{baseUrl}}"]
+                }
+              }
+            },
+            {
+              "name": "4. Realizar Transferência",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "{{contentType}}"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": ""
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/transferir?deId=4&paraId=5&valor=500.00",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["transferir"],
+                  "query": [
+                    {
+                      "key": "deId",
+                      "value": "4"
+                    },
+                    {
+                      "key": "paraId",
+                      "value": "5"
+                    },
+                    {
+                      "key": "valor",
+                      "value": "500.00"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "name": "5. Verificar Saldos Atualizados",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "{{contentType}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}",
+                  "host": ["{{baseUrl}}"]
+                },
+                "description": "Verifica se os saldos foram atualizados corretamente"
+              }
+            }
+          ]
+        },
+        {
+          "name": "Teste de Concorrência",
+          "item": [
+            {
+              "name": "Transferência Concorrente 1",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "{{contentType}}"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": ""
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/transferir?deId=1&paraId=2&valor=100.00",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["transferir"],
+                  "query": [
+                    {
+                      "key": "deId",
+                      "value": "1"
+                    },
+                    {
+                      "key": "paraId",
+                      "value": "2"
+                    },
+                    {
+                      "key": "valor",
+                      "value": "100.00"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "name": "Transferência Concorrente 2",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "{{contentType}}"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": ""
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/transferir?deId=1&paraId=2&valor=200.00",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["transferir"],
+                  "query": [
+                    {
+                      "key": "deId",
+                      "value": "1"
+                    },
+                    {
+                      "key": "paraId",
+                      "value": "2"
+                    },
+                    {
+                      "key": "valor",
+                      "value": "200.00"
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "console.log('Iniciando requisição: ' + pm.request.url);"
+        ]
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "// Testes básicos para respostas bem-sucedidas",
+          "pm.test(\"Status code is 200\", function () {",
+          "    if (pm.response.code !== 200 && pm.response.code !== 201 && pm.response.code !== 204) {",
+          "        console.log(\"Status code: \" + pm.response.code);",
+          "    }",
+          "    // Para DELETE, 204 é aceitável",
+          "    pm.expect(pm.response.code).to.be.oneOf([200, 201, 204]);",
+          "});",
+          "",
+          "// Teste para verificar se a resposta tem corpo (quando aplicável)",
+          "if (pm.response.code !== 204) {",
+          "    pm.test(\"Response has body\", function () {",
+          "        pm.response.to.have.body;",
+          "    });",
+          "    ",
+          "    // Teste para verificar content-type",
+          "    pm.test(\"Content-Type is present\", function () {",
+          "        pm.response.to.have.header(\"Content-Type\");",
+          "    });",
+          "}",
+          "",
+          "// Teste específico para transferências",
+          "if (pm.request.url.toString().includes(\"transferir\")) {",
+          "    if (pm.response.code === 200) {",
+          "        pm.test(\"Transferência bem-sucedida\", function () {",
+          "            var jsonData = pm.response.json();",
+          "            pm.expect(jsonData).to.equal(\"Transferência realizada com sucesso\");",
+          "        });",
+          "    } else if (pm.response.code === 400) {",
+          "        pm.test(\"Transferência falhou conforme esperado\", function () {",
+          "            var jsonData = pm.response.json();",
+          "            pm.expect(jsonData).to.include(\"Erro\");",
+          "        });",
+          "    }",
+          "}"
+        ]
+      }
+    }
+  ]
+}

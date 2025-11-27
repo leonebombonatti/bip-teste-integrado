@@ -1,0 +1,48 @@
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: beneficio-mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: password
+      MYSQL_DATABASE: beneficio_db
+      MYSQL_USER: beneficio_user
+      MYSQL_PASSWORD: beneficio_pass
+    ports:
+      - "3307:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./db/schema.sql:/docker-entrypoint-initdb.d/schema.sql
+      - ./db/seed.sql:/docker-entrypoint-initdb.d/seed.sql
+    networks:
+      - beneficio-network
+
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile.backend
+    container_name: beneficio-backend
+    depends_on:
+      - mysql
+    ports:
+      - "8080:8080"
+    networks:
+      - beneficio-network
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile.frontend
+    container_name: beneficio-frontend
+    depends_on:
+      - backend
+    ports:
+      - "4200:4200"
+    networks:
+      - beneficio-network
+
+volumes:
+  mysql_data:
+
+networks:
+  beneficio-network:
+    driver: bridge

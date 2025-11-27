@@ -1,16 +1,79 @@
-name: CI
+name: CI - Sistema de Benefícios
 
-on: [push, pull_request]
+on:
+push:
+branches: [ main, develop ]
+pull_request:
+branches: [ main ]
 
 jobs:
-  build:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v3
-      - name: Set up JDK 17
-        uses: actions/setup-java@v3
-        with:
-          java-version: '17'
-          distribution: 'temurin'
-      - name: Build backend
-        run: mvn -B -f backend-module clean package
+test-backend:
+runs-on: ubuntu-latest
+
+services:
+  mysql:
+    image: mysql:8.0
+    env:
+      MYSQL_ROOT_PASSWORD: password
+      MYSQL_DATABASE: beneficio_db
+    ports:
+      - 3306:3306
+    options: >-
+      --health-cmd="mysqladmin ping"
+      --health-interval=10s
+      --health-timeout=5s
+      --health-retries=3
+
+steps:
+- uses: actions/checkout@v4
+
+- name: Set up JDK 17
+  uses: actions/setup-java@v4
+  with:
+    java-version: '17'
+    distribution: 'temurin'
+    cache: maven
+
+- name: Build EJB Module
+  run: |
+    cd ejb-module
+    mvn clean install -DskipTests
+
+- name: Test Backend
+  run: |
+    cd backend-module
+    mvn clean test
+
+- name: Build Backend
+  run: |
+    cd backend-module
+    mvn clean package -DskipTests
+
+test-frontend:
+runs-on: ubuntu-latest
+
+steps:
+- uses: actions/checkout@v4
+
+- name: Setup Node.js
+  uses: actions/setup-node@v4
+  with:
+    node-version: '18'
+    cache: 'npm'
+    cache-dependency-path: frontend/package-lock.json
+
+- name: Install dependencies
+  run: |
+    cd frontend
+    npm ci
+
+- name: Run tests
+  run: |
+    cd frontend
+    npm test -- --watch=false --browsers=ChromeHeadless
+
+- name: Build frontend
+  run: |
+    cd frontend
+    npm run build
+

@@ -1,0 +1,81 @@
+<div class="container mt-4">
+  <div class="card shadow">
+    <div class="card-header bg-primary text-white">
+      <h3 class="card-title mb-0">
+        <i class="fas fa-exchange-alt me-2"></i>Transferir entre Benefícios
+      </h3>
+    </div>
+    <div class="card-body">
+      <form [formGroup]="transferenciaForm" (ngSubmit)="onSubmit()">
+        <div class="row g-3">
+          <div class="col-md-4">
+            <label class="form-label fw-bold">De:</label>
+            <select class="form-select" formControlName="deId" (change)="onBeneficioSelecionado()">
+              <option value="">Selecione o benefício de origem</option>
+              <option *ngFor="let beneficio of beneficiosAtivos" 
+                      [value]="beneficio.id">
+                {{ beneficio.nome }} (R$ {{ beneficio.valor | number:'1.2-2' }})
+              </option>
+            </select>
+            <div *ngIf="transferenciaForm.get('deId')?.invalid && transferenciaForm.get('deId')?.touched" 
+                 class="text-danger small mt-1">
+              Selecione o benefício de origem
+            </div>
+          </div>
+          
+          <div class="col-md-4">
+            <label class="form-label fw-bold">Para:</label>
+            <select class="form-select" formControlName="paraId">
+              <option value="">Selecione o benefício de destino</option>
+              <option *ngFor="let beneficio of beneficiosAtivos" 
+                      [value]="beneficio.id"
+                      [disabled]="beneficio.id === transferenciaForm.get('deId')?.value">
+                {{ beneficio.nome }} (R$ {{ beneficio.valor | number:'1.2-2' }})
+              </option>
+            </select>
+            <div *ngIf="transferenciaForm.get('paraId')?.invalid && transferenciaForm.get('paraId')?.touched" 
+                 class="text-danger small mt-1">
+              Selecione o benefício de destino
+            </div>
+          </div>
+          
+          <div class="col-md-4">
+            <label class="form-label fw-bold">Valor:</label>
+            <div class="input-group">
+              <span class="input-group-text">R$</span>
+              <input type="number" class="form-control" formControlName="valor" 
+                     step="0.01" min="0.01" [max]="saldoDisponivel"
+                     placeholder="0.00">
+            </div>
+            <div *ngIf="transferenciaForm.get('valor')?.invalid && transferenciaForm.get('valor')?.touched" 
+                 class="text-danger small mt-1">
+              <div *ngIf="transferenciaForm.get('valor')?.errors?.['required']">Valor é obrigatório</div>
+              <div *ngIf="transferenciaForm.get('valor')?.errors?.['min']">Valor mínimo: R$ 0.01</div>
+              <div *ngIf="transferenciaForm.get('valor')?.errors?.['max']">Valor excede o saldo disponível</div>
+            </div>
+            <small class="form-text text-muted" *ngIf="saldoDisponivel">
+              Saldo disponível: R$ {{ saldoDisponivel | number:'1.2-2' }}
+            </small>
+          </div>
+        </div>
+        
+        <div class="mt-4">
+          <button type="submit" class="btn btn-success me-2" 
+                  [disabled]="transferenciaForm.invalid || transferindo">
+            <i class="fas fa-paper-plane me-1"></i>
+            {{ transferindo ? 'Transferindo...' : 'Transferir' }}
+          </button>
+          <button type="button" class="btn btn-outline-secondary" (click)="limpar()">
+            <i class="fas fa-eraser me-1"></i>Limpar
+          </button>
+        </div>
+      </form>
+
+      <div *ngIf="mensagem" class="alert mt-3" 
+           [class]="sucesso ? 'alert-success' : 'alert-danger'">
+        <i [class]="sucesso ? 'fas fa-check-circle' : 'fas fa-exclamation-triangle'"></i>
+        {{ mensagem }}
+      </div>
+    </div>
+  </div>
+</div>

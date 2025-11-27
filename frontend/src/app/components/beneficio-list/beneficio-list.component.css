@@ -1,0 +1,27 @@
+:host {
+  display: block;
+}
+
+.table-hover tbody tr:hover {
+  background-color: rgba(0, 0, 0, 0.075);
+  cursor: pointer;
+}
+
+.btn-sm {
+  padding: 0.25rem 0.5rem;
+  font-size: 0.875rem;
+}
+
+.badge {
+  font-size: 0.75em;
+  padding: 0.4em 0.6em;
+}
+
+.text-success {
+  color: #198754 !important;
+}
+
+.alert {
+  border: none;
+  border-radius: 8px;
+}

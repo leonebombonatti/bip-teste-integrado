@@ -1,0 +1,222 @@
+springdoc:
+  # Configurações básicas
+  api-docs:
+    path: /api-docs
+    enabled: true
+  swagger-ui:
+    path: /swagger-ui.html
+    enabled: true
+    # Configurações de interface
+    display-request-duration: true
+    doc-expansion: none
+    default-models-expand-depth: 2
+    default-model-expand-depth: 2
+    display-operation-id: false
+    filter: true
+    operations-sorter: alpha
+    tags-sorter: alpha
+    show-extensions: true
+    show-common-extensions: true
+    persist-authorization: true
+    # Configurações de funcionalidades
+    try-it-out-enabled: true
+    request-snippets-enabled: true
+    syntax-highlight:
+      activated: true
+      theme: agate
+    # Configurações de layout
+    layout: BaseLayout
+    deep-linking: true
+    show-extensions: true
+    default-model-rendering: example
+    validator-url: ""
+    # Configurações de URLs
+    url: /api-docs
+    urls-primary-name: "Sistema de Benefícios API"
+  
+  # Configurações globais da API
+  default-consumes-media-type: application/json
+  default-produces-media-type: application/json
+  model-and-view-allowed: false
+  
+  # Cache
+  cache:
+    disabled: true
+  
+  # Configurações de agrupamento
+  group-configs:
+    - group: beneficios-api
+      display-name: Sistema de Benefícios API
+      paths-to-match: /api/v1/**
+      packages-to-scan: com.example.backend.controller
+  
+  # Configurações de segurança
+  show-actuator: false
+  writer-with-default-pretty-printer: true
+  
+  # Configurações de customização
+  customizers:
+    operation:
+      default-tags: ["Benefícios API"]
+    tags-sorter: alpha
+    operations-sorter: alpha
+  
+  # Configurações de paths
+  paths-to-match:
+    - /api/v1/**
+  
+  # Configurações de pacotes para scan
+  packages-to-scan:
+    - com.example.backend.controller
+    - com.example.backend.service
+    - com.example.backend.entity
+  
+  # Configurações de cache para documentação
+  cache-disabled: true
+  
+  # Suporte a OpenAPI 3.1
+  open-api:
+    info:
+      title: "Sistema de Benefícios API"
+      description: "API completa para gerenciamento de benefícios e transferências seguras"
+      version: "1.0.0"
+      contact:
+        name: "Suporte Técnico"
+        email: "suporte@beneficios.com"
+      license:
+        name: "MIT"
+        url: "https://opensource.org/licenses/MIT"
+    servers:
+      - url: "http://localhost:8080"
+        description: "Servidor de Desenvolvimento"
+      - url: "https://api.beneficios.com"
+        description: "Servidor de Produção"
+    external-docs:
+      description: "Documentação Completa"
+      url: "/docs"
+    tags:
+      - name: "Benefícios"
+        description: "Operações CRUD para gerenciamento de benefícios"
+      - name: "Transferências"
+        description: "Operações de transferência entre benefícios"
+      - name: "Health Check"
+        description: "Endpoints para verificação do status da API"
+
+# Configurações específicas para diferentes ambientes
+---
+# Ambiente de desenvolvimento
+spring:
+  profiles: dev
+  springdoc:
+    swagger-ui:
+      enabled: true
+      disable-swagger-default-url: false
+    api-docs:
+      enabled: true
+    cache:
+      disabled: true
+
+---
+# Ambiente de produção
+spring:
+  profiles: prod
+  springdoc:
+    swagger-ui:
+      enabled: false  # Desabilita Swagger UI em produção
+      disable-swagger-default-url: true
+    api-docs:
+      enabled: false  # Desabilita API Docs em produção
+    cache:
+      disabled: false
+
+---
+# Ambiente de teste
+spring:
+  profiles: test
+  springdoc:
+    swagger-ui:
+      enabled: false
+    api-docs:
+      enabled: false
+    cache:
+      disabled: true
+
+# Configurações de customização avançada
+springdoc:
+  customizers:
+    # Customizador para adicionar headers globais
+    global-headers:
+      - name: X-Request-ID
+        description: Unique request identifier
+        example: "123e4567-e89b-12d3-a456-426614174000"
+      - name: X-Correlation-ID
+        description: Correlation ID for distributed tracing
+        example: "corr-123456"
+    
+    # Customizador para operações
+    operation:
+      default-tags:
+        - "Benefícios API"
+      hidden-annotations:
+        - "org.springframework.web.bind.annotation.RequestMapping"
+    
+    # Customizador para esquemas
+    schema:
+      resolve-schema-properties: true
+      default-flattened-param-object: false
+    
+    # Customizador para tags
+    tags-sorter: "alpha"
+    operations-sorter: "alpha"
+  
+  # Configurações de mapeamento
+  model-converters:
+    pageable-converter:
+      enabled: true
+  
+  # Configurações de suporte a múltiplas especificações
+  api-docs:
+    groups:
+      enabled: true
+    resolve-schema-properties: true
+  
+  # Configurações de segurança OAuth2
+  oauth2:
+    authorization-url: "/oauth2/authorize"
+    token-url: "/oauth2/token"
+    scopes:
+      read: "Permissão de leitura"
+      write: "Permissão de escrita"
+      admin: "Permissão administrativa"
+
+# Configurações de internacionalização (i18n)
+springdoc:
+  i18n:
+    default-locale: "pt-BR"
+    supported-locales:
+      - "pt-BR"
+      - "en-US"
+      - "es-ES"
+  
+  # Configurações de temas
+  swagger-ui:
+    theme:
+      name: "material"
+      primary-color: "#3f51b5"
+      secondary-color: "#f50057"
+    
+    # Configurações de plugins
+    plugins:
+      - "TopBar"
+      - "Filter"
+    
+    # Configurações de presets
+    presets:
+      - "apis"
+      - "operations"
+
+# Configurações de logging para debug
+logging:
+  level:
+    org.springdoc: DEBUG
+    io.swagger.v3: WARN
